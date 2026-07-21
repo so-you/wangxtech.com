@@ -45,8 +45,10 @@ main { overflow: hidden; }
   object-position: center;
   opacity: .14;
   filter: saturate(.82) brightness(1.16);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 30%);
 }
-.hero-shade { position: absolute; inset: 0 0 0 38%; background: rgba(255, 249, 244, .54); }
+.hero-shade { position: absolute; inset: 0 0 0 36%; background: rgba(255, 249, 244, .54); }
 .site-header {
   position: relative;
   z-index: 20;
@@ -54,7 +56,6 @@ main { overflow: hidden; }
   padding: 0 max(32px, calc((100vw - var(--page)) / 2));
   background: rgba(255, 255, 255, .94);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 8px 30px rgba(111, 69, 37, .06);
   display: grid;
   grid-template-columns: 220px 1fr auto;
   align-items: center;
