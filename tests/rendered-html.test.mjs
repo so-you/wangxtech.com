@@ -24,8 +24,9 @@ test("server-renders the Shanghai Wangcheng corporate site", async () => {
   const html = await response.text();
   assert.match(html, /<html lang="zh-CN">/);
   assert.match(html, /<title>上海网橙｜企业数字化与人工智能技术服务<\/title>/);
-  assert.match(html, /让数据流动/);
-  assert.match(html, /端到端数字化服务能力/);
+  assert.match(html, /面向产业场景/);
+  assert.match(html, /产品与服务/);
+  assert.match(html, /行业解决方案/);
   assert.match(html, /跨区域协同/);
   assert.match(html, /\/brand\/wangcheng-logo-symbol\.png/);
   assert.match(html, /\/og\.png/);
