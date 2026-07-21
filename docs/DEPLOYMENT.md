@@ -210,13 +210,73 @@ docker rm -f wangxtech
 
 ---
 
-## 8. 安全待办
+## 8. 图片优化与缓存
+
+首页图片合计曾达 13.2MB（PNG），首屏加载慢。已做以下优化，全站图片降至 ~1MB，首屏回访接近秒开。
+
+### 已实施的优化
+
+1. **PNG → WebP（q80）**
+   - 7 张场景图 + 3 张 brand 图全部转 WebP，体积降约 **92%**（单张 1.7MB→94KB）
+   - 转换命令：`cwebp -q 80 input.png -o output.webp`
+   - PNG 保留作 og 图 / favicon / logo-symbol 兜底（社交分享和浏览器图标要求 PNG 兼容性）
+2. **懒加载**
+   - 视口外的 `<img>` 加 `loading="lazy"`
+   - **首屏图不加 lazy**（hero 背景 + 顶部 logo 要立即加载，加了反而延迟）
+3. **长缓存（nginx 层）**
+   - 静态资源（图片/svg/字体）`Cache-Control: public, max-age=31536000, immutable`
+   - 见下方 nginx 配置
+
+### 缓存配置在 nginx，不在应用层
+
+> ⚠️ 踩坑：`public/_headers` 在本项目**不生效**。vinext 的 standalone server 不实现 cloudflare-pages 的 `_headers` 约定，build 出的 `dist/client/_headers` 不会被应用。缓存必须在 **nginx 反代层**设置。
+
+缓存 location 配置在 `/opt/www/conf.d/wangxtech.conf` 的 **443 主域 server** 内（注意：必须放 443 server，放 80 server 无效，因为 80 全部 301 跳走了）：
+
+```nginx
+# 静态资源长缓存(隐藏后端的短缓存头, 强制1年)
+location ~* \.(webp|png|jpe?g|gif|svg|ico|woff2?|ttf|eot)$ {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_hide_header Cache-Control;      # 后端 Node 自带 max-age=3600, 必须先隐藏
+    proxy_hide_header Expires;
+    expires 1y;
+    add_header Cache-Control "public, max-age=31536000, immutable" always;
+    access_log off;
+}
+```
+
+> 关键：`proxy_hide_header` 必不可少。nginx 的 `add_header` 是**追加**而非覆盖，若不先隐藏后端的 `Cache-Control`，浏览器会同时收到两条，取到后端那条 1 小时的。
+
+### 重新生成 WebP（新增/替换图片后）
+
+```bash
+# 本机(需 cwebp)
+cd public
+for f in images/*.png; do cwebp -q 80 "$f" -o "${f%.png}.webp"; done
+for f in brand/*.png;  do cwebp -q 90 "$f" -o "${f%.png}.webp"; done
+```
+
+转换后 `app/page.tsx` 里的 `<img src>` 要同步改为 `.webp`。
+
+### 进一步优化（未实施，按需）
+
+- **响应式图片（srcset）**：手机不下载 2K 大图，移动端再省约 50%
+- **Cloudflare CDN**：服务器在海外，国内访问 1.5–3s 延迟是物理距离所致，CDN 缓存到国内边缘节点是治本方案
+- **hero 图 preload**：`<link rel="preload" as="image">` 让 hero 优先于其他资源
+
+---
+
+## 9. 安全待办
 
 - [ ] **改 root 密码**：本次部署密码曾在沟通渠道中明文出现，应立即更换
 - [ ] **改用 SSH key 登录**：禁用密码登录，key 指纹记录到本文档
 - [ ] 确认服务器防火墙仅开放必要端口（22、80、443）
 
-## 9. 凭据管理
+## 10. 凭据管理
 
 本文档**不存放任何密码、密钥、token**。凭据存放原则：
 - 服务器 root 密码 → 团队密码管理器（如 1Password / Bitwarden）
