@@ -38,7 +38,7 @@ const productTabs = [
     eyebrow: "平台与应用",
     description:
       "面向能源化工与制造企业的生产、设备、安全、能耗等核心场景，打通现场数据与业务系统，建设透明、协同、可持续演进的数字化底座。",
-    image: "/images/smart-factory-isometric.png",
+    image: "/images/smart-factory-isometric.webp",
     points: [
       ["生产一体化平台", "连接 MES、储运、化验、安环与能耗管理"],
       ["数据中台", "统一数据资产、标准、质量与服务能力"],
@@ -55,7 +55,7 @@ const productTabs = [
     eyebrow: "咨询与落地",
     description:
       "从 AI 战略与场景识别，到知识工程、模型应用和持续运营，帮助企业构建安全、可控、可迭代的智能能力。",
-    image: "/images/industrial-ops-dashboard.png",
+    image: "/images/industrial-ops-dashboard.webp",
     points: [
       ["AI 转型咨询", "场景规划、价值评估与实施路线图"],
       ["大模型应用", "知识助手、智能问答与流程自动化"],
@@ -72,7 +72,7 @@ const productTabs = [
     eyebrow: "工程与交付",
     description:
       "提供咨询、设计、研发、测试、集成、运维与产品工程服务，以成熟工程体系持续交付稳定、可靠的企业级系统。",
-    image: "/images/industry-smart-manufacturing.png",
+    image: "/images/industry-smart-manufacturing.webp",
     points: [
       ["定制软件开发", "企业级应用与行业系统研发"],
       ["云与数据技术", "云原生、大数据与物联网能力"],
@@ -89,7 +89,7 @@ const productTabs = [
     eyebrow: "服务与增长",
     description:
       "协同业务流程、技术资源与数据能力，为客户提供数字内容、客户服务、数字营销和业务流程服务。",
-    image: "/images/industry-finance.png",
+    image: "/images/industry-finance.webp",
     points: [
       ["数字内容服务", "多媒体内容的加工、整合与应用"],
       ["客户服务", "多渠道客户触达与服务体验优化"],
@@ -103,28 +103,28 @@ const industries = [
   {
     title: "能源化工",
     icon: HardDrives,
-    image: "/images/industry-energy-chemical.png",
+    image: "/images/industry-energy-chemical.webp",
     description: "聚焦炼化生产、储运、化验、安环与能耗，建设生产信息化一体化平台。",
     tags: ["生产一体化", "设备管理", "数据平台"],
   },
   {
     title: "智能制造",
     icon: Factory,
-    image: "/images/industry-smart-manufacturing.png",
+    image: "/images/industry-smart-manufacturing.webp",
     description: "连接产品研发、生产执行与设备数据，提升质量、效率和精益运营能力。",
     tags: ["智能工厂", "质量追溯", "预测维护"],
   },
   {
     title: "汽车",
     icon: CarProfile,
-    image: "/images/industry-automotive.png",
+    image: "/images/industry-automotive.webp",
     description: "围绕车联网、智能助理、数字商城与售后服务，建设持续演进的数字体验。",
     tags: ["车联网", "云平台", "客户体验"],
   },
   {
     title: "企业金融",
     icon: Bank,
-    image: "/images/industry-finance.png",
+    image: "/images/industry-finance.webp",
     description: "为银行、保险和企业金融提供数据治理、风险控制与数字化业务平台。",
     tags: ["数据治理", "风险管理", "业务平台"],
   },
@@ -183,12 +183,12 @@ export default function Home() {
   return (
     <main>
       <section className="hero-shell" id="top">
-        <img className="hero-background" src="/images/hero-industrial-refinery.png" alt="现代能源化工生产基地" />
+        <img className="hero-background" src="/images/hero-industrial-refinery.webp" alt="现代能源化工生产基地" />
         <div className="hero-shade" />
 
         <header className="site-header">
           <a className="brand" href="#top" aria-label="上海网橙首页">
-            <img src="/brand/wangcheng-logo-on-white.png" alt="上海网橙信息技术有限公司" />
+            <img src="/brand/wangcheng-logo-on-white.webp" alt="上海网橙信息技术有限公司" />
           </a>
 
           <nav className="desktop-nav" aria-label="主导航">
@@ -248,7 +248,7 @@ export default function Home() {
 
           <div className="hero-product">
             <div className="product-window">
-              <img src="/images/industrial-ops-dashboard.png" alt="工业生产运营平台界面" />
+              <img loading="lazy" src="/images/industrial-ops-dashboard.webp" alt="工业生产运营平台界面" />
             </div>
             <div className="product-caption">
               <span><CheckCircle size={16} weight="fill" /> 系统运行正常</span>
@@ -311,7 +311,7 @@ export default function Home() {
                   <h3>{product.title}</h3>
                   <p>{product.description}</p>
                 </div>
-                <img src={product.image} alt={`${product.title}能力展示`} />
+                <img loading="lazy" src={product.image} alt={`${product.title}能力展示`} />
               </div>
               <div className="product-points">
                 {product.points.map(([title, description]) => (
@@ -336,7 +336,7 @@ export default function Home() {
               const Icon = industry.icon;
               return (
                 <article className="industry-card" key={industry.title}>
-                  <div className="industry-image"><img src={industry.image} alt={`${industry.title}行业场景`} /></div>
+                  <div className="industry-image"><img loading="lazy" src={industry.image} alt={`${industry.title}行业场景`} /></div>
                   <div className="industry-body">
                     <div className="industry-title"><Icon size={23} /><h3>{industry.title}</h3><ArrowUpRight size={18} /></div>
                     <p>{industry.description}</p>
@@ -372,7 +372,7 @@ export default function Home() {
       <section className="about-section section-space" id="about">
         <div className="page-width about-grid">
           <div className="about-image">
-            <img src="/images/industry-finance.png" alt="全球化数字技术交付团队工作环境" />
+            <img loading="lazy" src="/images/industry-finance.webp" alt="全球化数字技术交付团队工作环境" />
           </div>
           <div className="about-copy">
             <p className="section-kicker">关于上海网橙</p>
@@ -413,7 +413,7 @@ export default function Home() {
 
       <footer>
         <div className="page-width footer-main">
-          <div className="footer-brand"><img src="/brand/wangcheng-logo-on-white.png" alt="上海网橙信息技术有限公司" /><p>企业数字化与智能化转型可信赖的合作伙伴</p></div>
+          <div className="footer-brand"><img loading="lazy" src="/brand/wangcheng-logo-on-white.webp" alt="上海网橙信息技术有限公司" /><p>企业数字化与智能化转型可信赖的合作伙伴</p></div>
           <div className="footer-links"><strong>产品与服务</strong><a href="#products">工业数字化</a><a href="#products">AI 智能化转型</a><a href="#products">软件与数字技术服务</a><a href="#products">数字化运营</a></div>
           <div className="footer-links"><strong>行业与实践</strong><a href="#industries">能源化工</a><a href="#industries">智能制造</a><a href="#industries">汽车</a><a href="#cases">客户案例</a></div>
           <div className="footer-links"><strong>关于我们</strong><a href="#about">公司介绍</a><a href="#delivery">全球交付</a><a href="#contact">联系我们</a><span>上海市宝山区顾村顾北东路 575 弄 1-17 号</span></div>
