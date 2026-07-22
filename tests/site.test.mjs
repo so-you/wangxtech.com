@@ -18,3 +18,14 @@ test("homepage renders header, footer and no search overlay", async () => {
   assert.match(h, /\/js\/main\.js/);
   assert.doesNotMatch(h, /search-trigger/);
 });
+
+test("homepage contains all sections", async () => {
+  const h = await html("index.html");
+  for (const id of ["products", "industries", "cases", "about", "delivery", "contact"]) {
+    assert.match(h, new RegExp(`id="${id}"`));
+  }
+  assert.match(h, /\/cases\/it-ops-platform\//);
+  assert.match(h, /\/cases\/digital-ecosystem-cloud\//);
+  assert.match(h, /\/cases\/global-rd-delivery\//);
+  assert.match(h, /\/images\/hero-industrial-refinery\.webp/);
+});
