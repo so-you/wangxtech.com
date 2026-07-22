@@ -1,0 +1,11 @@
+<article class="news-detail section-space">
+  <div class="page-width">
+    <p class="section-kicker">新闻动态</p>
+    <h1><%= page.title %></h1>
+    <time datetime="<%= page.date.toISOString() %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+    <div class="article-body">
+      <%- page.content %>
+    </div>
+    <p><a href="<%- url_for('/news/') %>">← 返回新闻列表</a></p>
+  </div>
+</article>

@@ -1,0 +1,15 @@
+<section class="news-list section-space">
+  <div class="page-width">
+    <p class="section-kicker">新闻动态</p>
+    <h1>公司新闻与动态</h1>
+    <ul class="news-items">
+      <% site.posts.sort('date', -1).forEach(function(post) { %>
+        <li>
+          <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+          <time datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+          <% if (post.summary) { %><p><%= post.summary %></p><% } %>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>

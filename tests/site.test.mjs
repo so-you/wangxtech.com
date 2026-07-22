@@ -29,3 +29,12 @@ test("homepage contains all sections", async () => {
   assert.match(h, /\/cases\/global-rd-delivery\//);
   assert.match(h, /\/images\/hero-industrial-refinery\.webp/);
 });
+
+test("news list and detail render", async () => {
+  const list = await html("news/index.html");
+  assert.match(list, /公司新闻与动态/);
+  assert.match(list, /site-relaunch/);
+  const detail = await html("news/site-relaunch/index.html");
+  assert.match(detail, /上海网橙官网全新改版上线/);
+  assert.match(detail, /返回新闻列表/);
+});

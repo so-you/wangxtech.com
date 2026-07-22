@@ -338,3 +338,12 @@ footer { background: #1e2022; color: white; padding: 66px 0 24px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* 新闻动态 */
+.news-items { list-style: none; padding: 0; }
+.news-items li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.news-items a { font-size: 18px; font-weight: 600; }
+.news-items time { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; }
+.news-detail h1 { margin-bottom: 8px; }
+.news-detail time { color: var(--muted); font-size: 14px; }
+.article-body { margin: 28px 0; line-height: 1.9; }
