@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "hexo server",
     "build": "hexo generate",
-    "test": "hexo generate && node --test tests/site.test.mjs"
+    "test": "hexo generate && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "hexo": "^8.1.2",
