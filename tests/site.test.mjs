@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { readFile, access } from "node:fs/promises";
+import test from "node:test";
+
+const pub = (p) => new URL(`../public/${p}`, import.meta.url);
+
+async function html(p) {
+  await access(pub(p));
+  return readFile(pub(p), "utf8");
+}
+
+test("homepage renders header, footer and no search overlay", async () => {
+  const h = await html("index.html");
+  assert.match(h, /<html lang="zh-CN">/);
+  assert.match(h, /site-header/);
+  assert.match(h, /<footer>/);
+  assert.match(h, /\/css\/wangxtech\.css/);
+  assert.match(h, /\/js\/main\.js/);
+  assert.doesNotMatch(h, /search-trigger/);
+});

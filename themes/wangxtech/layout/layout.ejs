@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title ? page.title + '｜' : '' %>上海网橙｜企业数字化与人工智能技术服务</title>
+  <meta name="description" content="<%= page.description || config.description %>">
+  <meta property="og:title" content="<%= page.title || config.title %>">
+  <meta property="og:image" content="<%- url_for('/og.png') %>">
+  <link rel="icon" href="<%- url_for('/favicon.svg') %>" type="image/svg+xml">
+  <link rel="stylesheet" href="<%- url_for('/css/wangxtech.css') %>">
+</head>
+<body>
+  <%- partial('partials/header') %>
+  <main>
+    <%- body %>
+  </main>
+  <%- partial('partials/footer') %>
+  <script src="<%- url_for('/js/main.js') %>"></script>
+</body>
+</html>
