@@ -1,61 +1,16 @@
 {
-  "name": "site-creator-vinext-starter",
-  "version": "0.1.0",
+  "name": "wangxtech-site",
+  "version": "1.0.0",
   "private": true,
-  "engines": {
-    "node": ">=22.13.0"
-  },
   "scripts": {
     "dev": "hexo server",
     "build": "hexo generate",
     "test": "hexo generate && node --test tests/site.test.mjs"
   },
   "dependencies": {
-    "@phosphor-icons/react": "^2.1.10",
-    "drizzle-orm": "0.45.2",
     "hexo": "^8.1.2",
     "hexo-renderer-ejs": "^2.0.0",
     "hexo-renderer-marked": "^7.0.1",
-    "hexo-server": "^3.0.0",
-    "next": "16.2.6",
-    "react": "19.2.6",
-    "react-dom": "19.2.6"
-  },
-  "devDependencies": {
-    "@cloudflare/vite-plugin": "1.37.1",
-    "@tailwindcss/postcss": "4.2.1",
-    "@types/node": "22.19.19",
-    "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "6.0.2",
-    "@vitejs/plugin-rsc": "0.5.26",
-    "drizzle-kit": "0.31.10",
-    "eslint": "9.39.4",
-    "eslint-config-next": "16.2.6",
-    "hexo-cli": "^4.3.2",
-    "react-server-dom-webpack": "19.2.6",
-    "tailwindcss": "4.2.1",
-    "typescript": "5.9.3",
-    "vinext": "0.0.50",
-    "vite": "8.0.13",
-    "wrangler": "4.92.0"
-  },
-  "type": "module",
-  "description": "上海网橙企业站（企业数字化与人工智能技术服务），基于 [vinext](https://github.com/)（Vite + Next）构建。",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs",
-    "test": "tests"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/so-you/wangxtech.com.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/so-you/wangxtech.com/issues"
-  },
-  "homepage": "https://github.com/so-you/wangxtech.com#readme"
+    "hexo-server": "^3.0.0"
+  }
 }
