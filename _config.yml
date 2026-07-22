@@ -1,0 +1,16 @@
+# Hexo Configuration
+title: 上海网橙
+subtitle: 企业数字化与人工智能技术服务
+description: 上海网橙信息技术有限公司——面向产业场景，构建可落地的智能能力
+author: 上海网橙信息技术有限公司
+language: zh-CN
+timezone: Asia/Shanghai
+
+url: https://wangxtech.com
+root: /
+permalink: news/:title/
+new_post_name: :year-:month-:day-:title.md
+
+theme: wangxtech
+
+# 不生成 archive/index/tag/category（未安装对应 generator）
