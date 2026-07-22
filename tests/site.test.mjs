@@ -38,3 +38,13 @@ test("news list and detail render", async () => {
   assert.match(detail, /上海网橙官网全新改版上线/);
   assert.match(detail, /返回新闻列表/);
 });
+
+test("case detail pages render", async () => {
+  for (const slug of ["it-ops-platform", "digital-ecosystem-cloud", "global-rd-delivery"]) {
+    const h = await html(`cases/${slug}/index.html`);
+    assert.match(h, /客户实践/);
+    assert.match(h, /返回客户实践/);
+  }
+  const itOps = await html("cases/it-ops-platform/index.html");
+  assert.match(itOps, /IT 运维一体化平台/);
+});

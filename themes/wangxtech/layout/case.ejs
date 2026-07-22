@@ -1,0 +1,10 @@
+<article class="case-detail section-space">
+  <div class="page-width">
+    <p class="section-kicker">客户实践<% if (page.industry) { %> · <%= page.industry %><% } %></p>
+    <h1><%= page.title %></h1>
+    <div class="article-body">
+      <%- page.content %>
+    </div>
+    <p><a href="<%- url_for('/#cases') %>">← 返回客户实践</a></p>
+  </div>
+</article>
