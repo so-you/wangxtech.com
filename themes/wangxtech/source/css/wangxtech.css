@@ -261,7 +261,8 @@ footer { background: #1e2022; color: white; padding: 66px 0 24px; }
   .site-header { padding: 0 21px; grid-template-columns: 1fr auto; }
   .desktop-nav, .header-contact { display: none; }
   .menu-trigger { display: grid; }
-  .mobile-nav { position: absolute; display: flex; flex-direction: column; left: 21px; right: 21px; top: 86px; background: white; color: var(--ink); padding: 10px; box-shadow: 0 22px 55px rgba(0,0,0,.35); }
+  .mobile-nav { position: absolute; flex-direction: column; left: 21px; right: 21px; top: 86px; background: white; color: var(--ink); padding: 10px; box-shadow: 0 22px 55px rgba(0,0,0,.35); }
+  .mobile-nav.open { display: flex; }
   .mobile-nav a { display: flex; justify-content: space-between; align-items: center; padding: 15px 13px; border-bottom: 1px solid var(--line); font-size: 14px; }
   .mobile-nav a:last-child { color: var(--orange-dark); border-bottom: 0; }
   .hero-content { grid-template-columns: 1fr; padding: 70px 0 82px; }
