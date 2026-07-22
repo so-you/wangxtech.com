@@ -2,7 +2,7 @@
 
 上海网橙企业站的线上部署架构与运维流程。本文记录**不含密钥**的部署知识，密码/密钥见文末「凭据管理」。
 
-最后更新：2026-07-21
+最后更新：2026-07-23
 
 ---
 
@@ -32,26 +32,26 @@ ssh root@45.78.235.149
                |
                v
    OpenResty (1Panel 容器, host 网络)
-   /opt/www/conf.d/wangxtech.conf   反代 + SSL
+   /opt/www/conf.d/wangxtech.conf   SSL + 静态托管
                |
-               v  proxy_pass http://127.0.0.1:3000
-   Node 容器 "wangxtech" (vinext 生产模式)
-   挂载 /opt/apps/wangxtech -> /app
-   入口 npm start  (vinext start, 端口 3000)
+               v  root /opt/apps/wangxtech/public
+   纯静态文件（Hexo generate 产物）
 ```
+
+站点为 **Hexo 静态站点**：构建产物 `public/` 由 nginx（OpenResty）直接托管，**无需 Node 运行时跑应用**。容器内不再有应用进程，只在部署时执行 `hexo generate` 生成静态文件（或本地构建后上传 `public/`）。
 
 ### 关键设计原则
 
 **应用目录与 1Panel 网站目录必须分离。**
 - `/opt/www/sites/wangxtech` 是 **1Panel 网站目录**（含 `index/ log/ ssl/`），1Panel 会管理它，**不要把应用代码放这里**——否则 1Panel 操作时会清空代码（曾因此导致整站 502）。
-- `/opt/apps/wangxtech` 是 **Node 应用目录**，1Panel 不碰，所有代码维护都在这里。
+- `/opt/apps/wangxtech` 是 **应用目录**，1Panel 不碰，源码与构建产物都在这里维护。
 
 ---
 
 ## 3. 目录与组件清单
 
 ### 应用目录 `/opt/apps/wangxtech`
-项目源码 + `node_modules` + `dist/`（构建产物）。容器通过 bind mount 把它挂到 `/app`。
+项目源码 + `node_modules` + `public/`（Hexo 构建产物，nginx 直接托管）。
 
 ### OpenResty 配置（1Panel 管理）
 | 宿主机路径 | 作用 |
@@ -64,15 +64,9 @@ ssh root@45.78.235.149
 ### 容器
 | 容器名 | 镜像 | 作用 |
 |---|---|---|
-| `wangxtech` | `1panel/node:22.22.1` | Node 应用（vinext 生产服务） |
-| `1Panel-openresty-1Vm7` | `1panel/openresty:1.31.1.1-0-noble` | 反向代理 + SSL（host 网络） |
+| `1Panel-openresty-1Vm7` | `1panel/openresty:1.31.1.1-0-noble` | 静态托管 + SSL（host 网络） |
 
-### 1Panel Node 运行时配置（仅作记录，当前未使用其 run.sh）
-`/opt/1panel/runtime/node/wangxtech/`
-- `.env` — 容器参数（`CODE_DIR`、`EXEC_SCRIPT` 等）
-- `run.sh` — 1Panel 默认启动脚本
-
-> 注意：当前容器**未走 1Panel 的 run.sh**（它会退出导致容器停止），而是用 `npm start` 作为直接入口。见下方「容器配置」。
+> 静态站点无应用进程容器。如需在服务器端构建，临时用 Node 环境（本地或一次性容器）执行 `npm install && npm run build` 生成 `public/`。
 
 ---
 
@@ -103,12 +97,10 @@ ssh root@45.78.235.149
 tar czf /tmp/wangxtech-deploy.tar.gz \
   --exclude='node_modules' \
   --exclude='.git' \
-  --exclude='dist' \
-  --exclude='.vinext' \
-  --exclude='.wrangler' \
+  --exclude='public' \
+  --exclude='.superpowers' \
   --exclude='branding' \
   --exclude='tests' \
-  --exclude='examples' \
   --exclude='tmp' \
   --exclude='*.pdf' \
   --exclude='.DS_Store' \
@@ -116,7 +108,7 @@ tar czf /tmp/wangxtech-deploy.tar.gz \
   -C <项目父目录> wangxtech.com
 ```
 
-> ⚠️ **不要排除 `.openai/` 和 `build/`** —— 它们是构建必需的源码（`vite.config.ts` 直接 import）。早期打包曾误排，导致服务器构建报 `UNRESOLVED_IMPORT`。
+> `public/` 是构建产物（不打包进 tar，部署时在服务器上重新生成或本地构建后单独上传）。
 
 ### 5.2 上传并部署到服务器
 
@@ -134,19 +126,15 @@ ssh root@45.78.235.149 '
   rm -f /tmp/wangxtech-deploy.tar.gz
 '
 
-# 3. 重启容器加载新产物
-ssh root@45.78.235.149 'docker restart wangxtech'
+# 3. reload nginx 加载新产物（静态文件无需重启容器进程）
+ssh root@45.78.235.149 'docker exec 1Panel-openresty-1Vm7 nginx -s reload'
 ```
 
-> 若做**全量覆盖更新**：解包前先备份旧目录，或先 `rm -rf /opt/apps/wangxtech/*` 再解包（确保干净）。注意：`rm -rf` 后容器挂载点会临时为空，但容器自身进程不受影响，重启后读新代码。
+> 若做**全量覆盖更新**：解包前先备份旧目录，或先 `rm -rf /opt/apps/wangxtech/*` 再解包（确保干净）。注意：`rm -rf` 后网站根会临时为空，nginx 暂时 404，构建完成即恢复。
 
 ### 5.3 验证
 
 ```bash
-# 容器内
-ssh root@45.78.235.149 'docker exec wangxtech sh -c "curl -s -o /dev/null -w %{http_code} http://localhost:3000/"'
-# 应返回 200
-
 # 公网 https
 curl -s -o /dev/null -w "%{http_code}\n" https://wangxtech.com/
 # 应返回 200
@@ -158,31 +146,24 @@ curl -s -o /dev/null -w "%{http_code}\n" https://wangxtech.com/images/hero-indus
 
 ---
 
-## 6. 容器配置（当前生效）
+## 6. nginx 托管配置（当前生效）
 
-容器名 `wangxtech`，用如下参数创建（host 网络的 openresty 反代到它）：
+静态站点由 OpenResty 直接托管 `public/`。站点 nginx 配置（`/opt/www/conf.d/wangxtech.conf` 的 443 server）root 指向：
 
-```bash
-docker run -d \
-  --name wangxtech \
-  --restart on-failure \
-  --network 1panel-network \
-  -p 3000:3000 \
-  -v /opt/apps/wangxtech:/app \
-  -w /app \
-  1panel/node:22.22.1 \
-  sh -c "npm start"
+```
+root /opt/apps/wangxtech/public;
+index index.html;
 ```
 
 **要点**
-- 入口是 `npm start`（`vinext start` 生产模式），**不是** 1Panel 的 run.sh（run.sh 执行完会退出导致容器停止）
-- `--restart on-failure`：服务器重启后自动拉起
-- 改了代码后，`docker restart wangxtech` 即可生效（vinext start 启动时读最新 dist/）
+- 无应用进程容器，nginx 直接读 `public/` 下的静态文件
+- 改了内容后，重新 `npm run build`（本地或服务器）生成新 `public/`，再 `nginx -s reload` 生效
+- 静态文件更新后若浏览器仍显示旧内容，检查第 8 节缓存策略
 
-### 重建容器（仅在改挂载/端口等参数时）
+### 改 root 路径等 nginx 参数
 ```bash
-docker rm -f wangxtech
-# 再用上面的 docker run 重新创建
+docker exec 1Panel-openresty-1Vm7 nginx -t   # 校验配置
+docker exec 1Panel-openresty-1Vm7 nginx -s reload
 ```
 
 ---
@@ -190,16 +171,14 @@ docker rm -f wangxtech
 ## 7. 常见问题排查
 
 ### 访问域名 502 / 图片不加载
-1. 检查容器是否在跑：`docker ps | grep wangxtech`
-2. 检查 `dist/client/` 是否有内容（images/、assets/、brand/）：
-   `ssh root@45.78.235.149 'ls /opt/apps/wangxtech/dist/client/'`
-3. 若 dist 缺失：进 `/opt/apps/wangxtech` 重新 `npm run build`
+1. 检查 OpenResty 容器是否在跑：`docker ps | grep openresty`
+2. 检查 `public/` 是否有内容（images/、css/ 等）：
+   `ssh root@45.78.235.149 'ls /opt/apps/wangxtech/public/'`
+3. 若 public 缺失或过期：进 `/opt/apps/wangxtech` 重新 `npm run build`
 4. 查 nginx 错误日志：`docker exec 1Panel-openresty-1Vm7 tail -20 /www/sites/wangxtech/log/error.log`
 
-### 容器Exited / 站点起不来
-- 看日志：`docker logs --tail 30 wangxtech`
-- 若日志空 + Exited(0)：多半是 run.sh 入口问题，确认容器是用 `npm start` 入口创建的（见第 6 节）
-- 端口冲突（`EADDRINUSE :3000`）：`docker stop wangxtech` 后等几秒再 `docker start`
+### 静态文件更新后浏览器仍显示旧内容
+- 见第 8 节：静态资源有 1 年长缓存。HTML 默认不缓存，若仍显示旧页面，确认 nginx 已 `nginx -s reload` 并检查 HTML 的缓存头
 
 ### 代码被莫名清空
 - 检查是否误把代码放回了 `/opt/www/sites/wangxtech`（1Panel 网站目录，会被覆盖）。应用代码必须放 `/opt/apps/wangxtech`。
@@ -229,7 +208,7 @@ docker rm -f wangxtech
 
 ### 缓存配置在 nginx，不在应用层
 
-> ⚠️ 踩坑：`public/_headers` 在本项目**不生效**。vinext 的 standalone server 不实现 cloudflare-pages 的 `_headers` 约定，build 出的 `dist/client/_headers` 不会被应用。缓存必须在 **nginx 反代层**设置。
+> ⚠️ 静态站点无应用层缓存控制。图片/CSS/JS 的长缓存全部在 **nginx（OpenResty）层**设置。
 
 缓存 location 配置在 `/opt/www/conf.d/wangxtech.conf` 的 **443 主域 server** 内（注意：必须放 443 server，放 80 server 无效，因为 80 全部 301 跳走了）：
 
@@ -254,13 +233,13 @@ location ~* \.(webp|png|jpe?g|gif|svg|ico|woff2?|ttf|eot)$ {
 ### 重新生成 WebP（新增/替换图片后）
 
 ```bash
-# 本机(需 cwebp)
-cd public
+# 本机(需 cwebp)，主题资产在 themes/wangxtech/source/images/
+cd themes/wangxtech/source
 for f in images/*.png; do cwebp -q 80 "$f" -o "${f%.png}.webp"; done
 for f in brand/*.png;  do cwebp -q 90 "$f" -o "${f%.png}.webp"; done
 ```
 
-转换后 `app/page.tsx` 里的 `<img src>` 要同步改为 `.webp`。
+转换后引用该图的 Hexo 模板（`themes/wangxtech/layout/*.ejs`）里的 `<img src>` 要同步改为 `.webp`，再 `npm run build` 重新生成 `public/`。
 
 ### 进一步优化（未实施，按需）
 
