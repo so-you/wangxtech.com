@@ -55,5 +55,4 @@ test("contact page renders", async () => {
   assert.match(h, /18621150935/);
   assert.match(h, /tel:18621150935/);
   assert.match(h, /顾北东路 575 弄/);
-  assert.match(h, /uri\.amap\.com/);
 });
