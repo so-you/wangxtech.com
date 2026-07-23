@@ -347,3 +347,14 @@ footer { background: #1e2022; color: white; padding: 66px 0 24px; }
 .news-detail h1 { margin-bottom: 8px; }
 .news-detail time { color: var(--muted); font-size: 14px; }
 .article-body { margin: 28px 0; line-height: 1.9; }
+
+/* 联系我们 */
+.contact-intro { color: var(--muted); margin: 16px 0 48px; max-width: 560px; }
+.contact-info { display: grid; gap: 32px; margin-bottom: 48px; }
+.contact-item .contact-label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+.contact-phone { font-size: 26px; font-weight: 650; color: var(--orange-dark); letter-spacing: -.01em; }
+.contact-map { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.contact-map iframe { display: block; width: 100%; }
+@media (max-width: 900px) {
+  .contact-phone { font-size: 22px; }
+}

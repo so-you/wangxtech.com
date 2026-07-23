@@ -21,7 +21,7 @@ test("homepage renders header, footer and no search overlay", async () => {
 
 test("homepage contains all sections", async () => {
   const h = await html("index.html");
-  for (const id of ["products", "industries", "cases", "about", "delivery", "contact"]) {
+  for (const id of ["products", "industries", "cases", "about", "delivery"]) {
     assert.match(h, new RegExp(`id="${id}"`));
   }
   assert.match(h, /\/cases\/it-ops-platform\//);
@@ -47,4 +47,13 @@ test("case detail pages render", async () => {
   }
   const itOps = await html("cases/it-ops-platform/index.html");
   assert.match(itOps, /IT 运维一体化平台/);
+});
+
+test("contact page renders", async () => {
+  const h = await html("contact/index.html");
+  assert.match(h, /联系我们/);
+  assert.match(h, /18621150935/);
+  assert.match(h, /tel:18621150935/);
+  assert.match(h, /顾北东路 575 弄/);
+  assert.match(h, /uri\.amap\.com/);
 });
