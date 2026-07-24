@@ -1,7 +1,7 @@
 <header class="site-header">
   <a class="brand" href="/#top" aria-label="上海网橙首页"><img src="/brand/wangcheng-logo-on-white.webp" alt="上海网橙信息技术有限公司"/></a>
   <nav class="desktop-nav" aria-label="主导航">
-    <a class="active" href="/#top">首页</a>
+    <a class="<%= page.path === 'index.html' ? 'active' : '' %>" href="/#top">首页</a>
     <div class="nav-group">
       <a href="/#products">产品与服务<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 256 256"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"></path></svg></a>
       <div class="nav-dropdown">
@@ -39,7 +39,7 @@
     <a href="/news/" class="nav-news<%= page.path && page.path.indexOf('news/') === 0 ? ' active' : '' %>">新闻动态</a>
   </nav>
   <div class="header-actions">
-    <a class="header-contact" href="/contact/">联系我们</a>
+    <a class="header-contact" href="/contact/" aria-current="<%= page.path && page.path.indexOf('contact/') === 0 ? 'page' : 'false' %>">联系我们</a>
     <button class="menu-trigger" aria-label="打开菜单">
       <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path></svg>
     </button>

@@ -13,6 +13,7 @@ test("homepage renders header, footer and no search overlay", async () => {
   const h = await html("index.html");
   assert.match(h, /<html lang="zh-CN">/);
   assert.match(h, /site-header/);
+  assert.match(h, /<a class="active" href="\/#top">首页<\/a>/);
   assert.match(h, /<footer>/);
   assert.match(h, /\/css\/wangxtech\.css/);
   assert.match(h, /\/js\/main\.js/);
@@ -54,5 +55,11 @@ test("contact page renders", async () => {
   assert.match(h, /联系我们/);
   assert.match(h, /18621150935/);
   assert.match(h, /tel:18621150935/);
+  assert.match(h, /董总/);
+  assert.doesNotMatch(h, /董经理/);
+  assert.match(h, /\/images\/wechat-contact\.jpg/);
+  assert.match(h, /\/images\/shanghai-skyline\.webp/);
+  assert.doesNotMatch(h, /\/images\/industry-smart-manufacturing\.webp/);
+  assert.match(h, /href="\/contact\/" aria-current="page"/);
   assert.match(h, /顾北东路 575 弄/);
 });
