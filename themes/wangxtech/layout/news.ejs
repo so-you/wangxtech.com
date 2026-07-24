@@ -1,15 +1,29 @@
-<section class="news-list section-space">
+<section class="news-page section-space">
   <div class="page-width">
-    <p class="section-kicker">新闻动态</p>
-    <h1>公司新闻与动态</h1>
-    <ul class="news-items">
+    <header class="news-page-header">
+      <div>
+        <p class="section-kicker">新闻与观点</p>
+        <h1>项目动态与行业文章</h1>
+      </div>
+      <p>
+        记录网站与项目进展，也分享工业数字化、软件交付和企业 AI 应用中的实践判断。
+      </p>
+    </header>
+    <ol class="news-feed">
       <% site.posts.sort('date', -1).forEach(function(post) { %>
         <li>
-          <a href="<%- url_for(post.path) %>"><%= post.title %></a>
-          <time datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
-          <% if (post.summary) { %><p><%= post.summary %></p><% } %>
+          <time datetime="<%= post.date.toISOString() %>">
+            <strong><%= date(post.date, 'DD') %></strong>
+            <span><%= date(post.date, 'YYYY.MM') %></span>
+          </time>
+          <article>
+            <p class="news-category"><%= post.news_category || '公司动态' %></p>
+            <h2><a href="<%- url_for(post.path) %>"><%= post.title %></a></h2>
+            <% if (post.summary) { %><p><%= post.summary %></p><% } %>
+            <a class="news-read-link" href="<%- url_for(post.path) %>">阅读全文</a>
+          </article>
         </li>
       <% }) %>
-    </ul>
+    </ol>
   </div>
 </section>

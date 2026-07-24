@@ -1,10 +1,34 @@
-<article class="case-detail section-space">
-  <div class="page-width">
-    <p class="section-kicker">客户实践<% if (page.industry) { %> · <%= page.industry %><% } %></p>
-    <h1><%= page.title %></h1>
-    <div class="article-body">
-      <%- page.content %>
+<article class="editorial-detail case-detail">
+  <header class="detail-hero case-detail-hero">
+    <div class="page-width case-hero-grid">
+      <div>
+        <a class="detail-back" href="<%- url_for('/#cases') %>">客户案例</a>
+        <p class="section-kicker"><%= page.industry || '客户实践' %></p>
+        <h1><%= page.title %></h1>
+        <% if (page.summary) { %><p class="detail-lead"><%= page.summary %></p><% } %>
+      </div>
+      <aside class="case-facts" aria-label="案例概览">
+        <div><span>客户类型</span><strong><%= page.client || '行业客户（匿名）' %></strong></div>
+        <div><span>项目类型</span><strong><%= page.project_type || '数字化建设' %></strong></div>
+        <div><span>服务范围</span><strong><%= page.services || '咨询、研发与交付' %></strong></div>
+      </aside>
     </div>
-    <p><a href="<%- url_for('/#cases') %>">← 返回客户实践</a></p>
+  </header>
+  <div class="page-width article-layout case-article-layout">
+    <aside class="article-aside">
+      <strong>内容说明</strong>
+      <span>为保护客户信息，案例名称及部分业务细节已做匿名化处理。</span>
+    </aside>
+    <div>
+      <div class="article-body">
+        <%- page.content %>
+      </div>
+      <div class="case-contact">
+        <strong>需要了解类似项目的实施方式？</strong>
+        <p>欢迎联系我们，说明所在行业、现有系统和计划范围。</p>
+        <a href="<%- url_for('/contact/') %>">联系项目顾问</a>
+      </div>
+      <a class="detail-return" href="<%- url_for('/#cases') %>">返回客户案例</a>
+    </div>
   </div>
 </article>

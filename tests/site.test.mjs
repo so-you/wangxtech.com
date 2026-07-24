@@ -17,6 +17,9 @@ test("homepage renders header, footer and no search overlay", async () => {
   assert.match(h, /<footer>/);
   assert.match(h, /\/css\/wangxtech\.css/);
   assert.match(h, /\/js\/main\.js/);
+  assert.match(h, /aria-expanded="false"/);
+  assert.match(h, /aria-controls="mobile-navigation"/);
+  assert.match(h, /href="\/#products"/);
   assert.doesNotMatch(h, /search-trigger/);
 });
 
@@ -33,21 +36,36 @@ test("homepage contains all sections", async () => {
 
 test("news list and detail render", async () => {
   const list = await html("news/index.html");
-  assert.match(list, /公司新闻与动态/);
-  assert.match(list, /site-relaunch/);
+  assert.match(list, /项目动态与行业文章/);
+  assert.match(list, /公司动态/);
+  assert.match(list, /行业观察/);
+  assert.match(list, /实践方法/);
+  for (const slug of ["site-relaunch", "industrial-project-scope", "ai-readiness-checklist"]) {
+    assert.match(list, new RegExp(`/news/${slug}/`));
+  }
   const detail = await html("news/site-relaunch/index.html");
-  assert.match(detail, /上海网橙官网全新改版上线/);
-  assert.match(detail, /返回新闻列表/);
+  assert.match(detail, /上海网橙官网完成 Hexo 静态化改造/);
+  assert.match(detail, /为什么采用静态架构/);
+  assert.match(detail, /返回新闻与观点/);
+  const aiDetail = await html("news/ai-readiness-checklist/index.html");
+  assert.match(aiDetail, /五项基础条件/);
+  assert.match(aiDetail, /知识是否可以整理/);
 });
 
 test("case detail pages render", async () => {
   for (const slug of ["it-ops-platform", "digital-ecosystem-cloud", "global-rd-delivery"]) {
     const h = await html(`cases/${slug}/index.html`);
-    assert.match(h, /客户实践/);
-    assert.match(h, /返回客户实践/);
+    assert.match(h, /客户案例/);
+    assert.match(h, /内容说明/);
+    assert.match(h, /项目背景/);
+    assert.match(h, /返回客户案例/);
+    assert.doesNotMatch(h, /案例详情待补充/);
   }
   const itOps = await html("cases/it-ops-platform/index.html");
   assert.match(itOps, /IT 运维一体化平台/);
+  assert.match(itOps, /73 个业务系统/);
+  assert.match(itOps, /建设范围/);
+  assert.match(itOps, /交付结果/);
 });
 
 test("contact page renders", async () => {
@@ -56,6 +74,8 @@ test("contact page renders", async () => {
   assert.match(h, /18621150935/);
   assert.match(h, /tel:18621150935/);
   assert.match(h, /董总/);
+  assert.match(h, /致电联系/);
+  assert.match(h, /扫码添加微信/);
   assert.doesNotMatch(h, /董经理/);
   assert.match(h, /\/images\/wechat-contact\.jpg/);
   assert.match(h, /\/images\/shanghai-skyline\.webp/);

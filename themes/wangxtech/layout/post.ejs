@@ -1,11 +1,23 @@
-<article class="news-detail section-space">
-  <div class="page-width">
-    <p class="section-kicker">新闻动态</p>
-    <h1><%= page.title %></h1>
-    <time datetime="<%= page.date.toISOString() %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
-    <div class="article-body">
-      <%- page.content %>
+<article class="editorial-detail">
+  <header class="detail-hero">
+    <div class="page-width detail-hero-inner">
+      <a class="detail-back" href="<%- url_for('/news/') %>">新闻与观点</a>
+      <p class="section-kicker"><%= page.news_category || '公司动态' %></p>
+      <h1><%= page.title %></h1>
+      <% if (page.summary) { %><p class="detail-lead"><%= page.summary %></p><% } %>
+      <time datetime="<%= page.date.toISOString() %>"><%= date(page.date, 'YYYY年MM月DD日') %></time>
     </div>
-    <p><a href="<%- url_for('/news/') %>">← 返回新闻列表</a></p>
+  </header>
+  <div class="page-width article-layout">
+    <aside class="article-aside">
+      <strong>上海网橙</strong>
+      <span>工业数字化、软件研发与技术服务</span>
+    </aside>
+    <div>
+      <div class="article-body">
+        <%- page.content %>
+      </div>
+      <a class="detail-return" href="<%- url_for('/news/') %>">返回新闻与观点</a>
+    </div>
   </div>
 </article>
