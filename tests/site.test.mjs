@@ -44,8 +44,9 @@ test("news list and detail render", async () => {
     assert.match(list, new RegExp(`/news/${slug}/`));
   }
   const detail = await html("news/site-relaunch/index.html");
-  assert.match(detail, /上海网橙官网完成 Hexo 静态化改造/);
-  assert.match(detail, /为什么采用静态架构/);
+  assert.match(detail, /上海网橙完成服务器上云及信创升级/);
+  assert.match(detail, /服务器上云/);
+  assert.match(detail, /信创适配升级/);
   assert.match(detail, /返回新闻与观点/);
   const aiDetail = await html("news/ai-readiness-checklist/index.html");
   assert.match(aiDetail, /五项基础条件/);
